@@ -1,0 +1,123 @@
+/*  Center the calculator on the page */
+html,
+body {
+    height: 100%;
+    margin: 0;
+    font-family: system-ui, Arial, sans-serif;
+}
+
+.app {
+    min-height: 100%;
+    display: grid;
+    place-items: center;
+    /* centers horizontally + vertically */
+    background: #f6f6f6;
+}
+
+/* The calculator frame */
+.calculator {
+    width: 260px;
+    display: grid;
+    grid-template-rows: 70px auto;
+    /* display row + buttons area */
+    gap: 10px;
+    padding: 12px;
+    border-radius: 12px;
+    background: white;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* Display styling */
+.display {
+    background: #efefef;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 2rem;
+    text-align: right;
+    /* numbers align right like real calculator */
+    overflow: hidden;
+    /* prevent overflow for long numbers */
+    white-space: nowrap;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    /* 4 columns */
+    grid-template-rows: repeat(5, 60px);
+    gap: 8px;
+}
+
+
+/* Botón 0 ocupa 2 columnas */
+.zero {
+    grid-column: 1 / span 2;
+}
+
+
+/* Botón Enter/ = ocupa 2 filas filas en la columna 4 */
+.enter {
+    grid-column: 4;
+    grid-row: 4 / span 2;
+}
+
+/* Each button */
+button {
+    font-size: 1.2rem;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    background: #f0f0f0;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+/* Todos los botones normales */
+button {
+    background: #f0f0f0;
+}
+
+button:hover {
+    background: #e0e0e0;
+}
+
+button:active {
+    background: #ccc;
+}
+
+/* Botones operadores */
+button.operator {
+    background: #ffe082;
+}
+
+button.operator:hover {
+    background: #ffd54f;
+}
+
+/* Clear button */
+button.clear {
+    background: #ef9a9a;
+}
+
+button.clear:hover {
+    background: #e57373;
+}
+
+/* Clear eraser */
+button.eraser {
+    background: #9aa1ef;
+}
+
+button.eraser:hover {
+    background: #8991ee;
+}
+
+/* Equals button */
+button.enter {
+    background: #81c784;
+}
+
+button.enter:hover {
+    background: #66bb6a;
+}
