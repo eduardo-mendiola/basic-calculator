@@ -4,14 +4,32 @@ body {
     height: 100%;
     margin: 0;
     font-family: system-ui, Arial, sans-serif;
+    background: #f6f6f6;
+}
+
+header, footer {
+  text-align: center;
+  padding: 15px;
+  margin: 10px auto;
+  max-width: 500px;
+  background: #f0f0f0;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  color: #333;
 }
 
 .app {
+    margin-top: 20px;
     min-height: 100%;
     display: grid;
     place-items: center;
     /* centers horizontally + vertically */
-    background: #f6f6f6;
+    
 }
 
 /* The calculator frame */
@@ -120,4 +138,21 @@ button.enter {
 
 button.enter:hover {
     background: #66bb6a;
+}
+
+
+footer p {
+  margin: 4px 0;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+footer a {
+  color: #0077cc;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+footer a:hover {
+  text-decoration: underline;
 }

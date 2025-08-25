@@ -56,9 +56,8 @@ function divide(a, b) {
 
 /* 2. A calculator operation will consist of a number, an operator, and another number. For example, 3 + 5. Create three variables, one for each part of the operation. You’ll use these variables to update your display later. */
 
-let operator = null;
-let firstNumber = null;
-let secondNumber = null;
+let firstOperand = null;
+let currentOperator = null;
 
 
 // 3. Create a new function operate that takes an operator and two numbers and then calls one of the above functions on the numbers.
@@ -79,14 +78,6 @@ function operate(operator, a, b) {
     }
 }
 
-// console.log(operate('+', 3, 5));   // 8
-// console.log(operate('-', 10, 4));  // 6
-// console.log(operate('*', 2, 3));   // 6
-// console.log(operate('/', 12, 3));  // 4
-// console.log(operate('/', 5, 0));   // NaN (with warning)
-// console.log(operate('%', 5, 2));   // NaN (unknown operator)
-
-console.log(operate(operator = '+', firstNumber = 12, secondNumber = 38));
 
 // 4. HTML
 
@@ -109,13 +100,12 @@ numberButtons.forEach(button => {
         const buttonValue = button.textContent;
 
         if (buttonValue === '.') {
-            if (displayValue === '0') {
-                displayValue = '0.';           // start decimals as 0.
-            } else if (!displayValue.includes('.')) {
-                displayValue += '.';           // allow only one dot
+            if (!displayValue.includes('.')) {
+                displayValue = displayValue === "0" ? "0." : displayValue + ".";
             }                                // else: ignore extra dot
         } else if (displayValue === "0") {
             displayValue = buttonValue;  // append digit
+       
         } else {
             displayValue += buttonValue;
         }
@@ -132,6 +122,48 @@ numberButtons.forEach(button => {
     * This is the hardest part of the project. You need to figure out how to store all the values and call the operate function with them. Don’t feel bad if it takes you a while to figure out the logic.
 */
 
+// Handler operators
+
+
+const operatorButtons = document.querySelectorAll('.operator');
+operatorButtons.forEach(button => {
+    button.addEventListener('click', () => {
+        const newOperator = button.textContent;
+
+        if (firstOperand === null) {
+            // First time pressing an operator
+            firstOperand = parseFloat(displayValue);
+        } else if (currentOperator) {
+            const secondOperand = parseFloat(displayValue);
+            const result = operate(currentOperator, firstOperand, secondOperand)
+            displayValue = String(result);
+            display.textContent = displayValue;
+            firstOperand = result;
+        }
+        
+        currentOperator = newOperator;
+        displayValue = '0';
+
+        console.log(firstOperand);
+        console.log(currentOperator);
+    });
+});
+
+// Handle equels
+const equalsButton = document.querySelector('.enter');
+equalsButton.addEventListener('click', () => {
+    if (currentOperator === null || firstOperand === null) return;
+
+    const secondOperand = parseFloat(displayValue);
+    const result = operate(currentOperator, firstOperand, secondOperand);
+
+    displayValue = String(result);
+    display.textContent = displayValue;
+
+    // Reset for next operation
+    firstOperand = null;
+    currentOperator = null;
+})
 
 
 /*
@@ -150,12 +182,22 @@ numberButtons.forEach(button => {
     * Pressing = before entering all of the numbers or an operator could cause problems!
     
     * Pressing “clear” should wipe out any existing data. Make sure the user is really starting fresh after pressing “clear”.
+
     * Display a snarky error message if the user tries to divide by 0… and don’t let it crash your calculator!
     
     * Make sure that your calculator only runs an operation when supplied with two numbers and an operator by the user. Example: you enter a number (2), followed by an operator button (+). You press the operator button (+) a second consecutive time. Your calculator should not evaluate this as (2 + 2) and should not display the result (4). If consecutive operator buttons are pressed, your calculator should not run any evaluations, it should only take the last operator entered to be used for the next operation.
     
     * When a result is displayed, pressing a new digit should clear the result and start a new calculation instead of appending the digit to the existing result. Check whether this is the case on your calculator!
 */
+
+// Handle Clear
+const clearButton = document.querySelector('.clear');
+clearButton.addEventListener('click', () => {
+    displayValue = '0';
+    firstOperand = null;
+    currentOperator = null;
+    display.textContent = displayValue;
+});
 
 /*
 Extra credit
@@ -166,3 +208,18 @@ Extra credit
 
     * Add keyboard support!
 */
+
+// Eraser button 
+const eraserButton = document.querySelector('.eraser');
+eraserButton.addEventListener('click', () => {
+    // Remove the last character
+    displayValue = displayValue.slice(0, -1);
+
+    // If nothing left, reset to "0"
+    if (displayValue === '') {
+        displayValue = '0';
+    }
+
+    // Update screen
+    display.textContent = displayValue;
+})
